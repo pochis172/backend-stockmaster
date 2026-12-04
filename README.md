@@ -38,6 +38,13 @@ Configure `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME`,
 `JWT_SECRET` must be set in every environment and contain at least 32
 characters in production.
 
+Rate limiting is configured with `RATE_LIMIT_LIMIT` (default `100`) and
+`RATE_LIMIT_TTL_MS` (default `60000` milliseconds) for each IP and route.
+`POST /api/auth/login` uses the separate `LOGIN_RATE_LIMIT` (default `5`) and
+`LOGIN_RATE_TTL_MS` (default `60000` milliseconds). Requests over a limit
+receive HTTP `429` with a `Retry-After` header. See `.env.example` for these
+settings.
+
 `npm run start:dev` uses TypeORM schema synchronization in development.
 `npm run start:prod` sets `NODE_ENV=production`, where synchronization is
 disabled. The TypeORM CLI data source always has `synchronize: false`; apply the
